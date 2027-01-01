@@ -5,13 +5,17 @@ To save space, this can generate a GFXFont with only the characters needed for y
 
 Example:
 ```
-convertfonttogfx --font "Arial" --size 16 --range 48..57
+convertfonttogfx --font "Arial" --size 16 --range 48..57 --chars ".+-,"
 ```
 
 Output:
 ```
 const uint8_t Arial_16_Bitmaps[] PROGMEM = {
 0x00, // Dummy
+0x10, 0x20, 0x47, 0xF1, 0x02, 0x04, 0x00,  // + / 43
+0xE0,  // , / 44
+0xF0,  // - / 45
+0x80,  // . / 46
 0x38, 0x8A, 0x0C, 0x18, 0x30, 0x60, 0xC1, 0x83, 0x05, 0x11, 0xC0,  // 0 / 48
 0x13, 0x59, 0x11, 0x11, 0x11, 0x11,  // 1 / 49
 0x3C, 0x8A, 0x08, 0x10, 0x20, 0x81, 0x04, 0x10, 0x41, 0x07, 0xF0,  // 2 / 50
@@ -27,21 +31,26 @@ const uint8_t Arial_16_Bitmaps[] PROGMEM = {
 // uint16_t bitmapOffset, uint8_t width, uint8_t height, uint8_t xAdvance, int8_t xOffset, int8_t yOffset
 //
 const GFXglyph Arial_16_Glyphs[] PROGMEM = {
-  { 1, 7, 12, 8, 0, -22 }, // 0
-  { 12, 4, 12, 8, 0, -22 }, // 1
-  { 18, 7, 12, 8, 0, -22 }, // 2
-  { 29, 7, 12, 8, 0, -22 }, // 3
-  { 40, 8, 12, 8, 0, -22 }, // 4
-  { 52, 7, 12, 8, 0, -22 }, // 5
-  { 63, 7, 12, 8, 0, -22 }, // 6
-  { 74, 7, 12, 8, 0, -22 }, // 7
-  { 85, 7, 12, 8, 0, -22 }, // 8
-  { 96, 7, 12, 8, 0, -22 }, // 9
+  { 1, 7, 7, 9, 0, -19 }, // +
+  { 8, 1, 3, 4, 0, -11 }, // ,
+  { 9, 4, 1, 5, 0, -14 }, // -
+  { 10, 1, 1, 4, 0, -11 }, // .
+  { 0, 0, 0, 0, 0, 0 }, //
+  { 11, 7, 12, 8, 0, -22 }, // 0
+  { 22, 4, 12, 8, 0, -22 }, // 1
+  { 28, 7, 12, 8, 0, -22 }, // 2
+  { 39, 7, 12, 8, 0, -22 }, // 3
+  { 50, 8, 12, 8, 0, -22 }, // 4
+  { 62, 7, 12, 8, 0, -22 }, // 5
+  { 73, 7, 12, 8, 0, -22 }, // 6
+  { 84, 7, 12, 8, 0, -22 }, // 7
+  { 95, 7, 12, 8, 0, -22 }, // 8
+  { 106, 7, 12, 8, 0, -22 }, // 9
 };
 
 const GFXfont Arial_16 PROGMEM = {
   (uint8_t*)Arial_16_Bitmaps,
   (GFXglyph*)Arial_16_Glyphs,
-  0x30, 0x39, 19
+  0x2B, 0x39, 19
 };
 ```
