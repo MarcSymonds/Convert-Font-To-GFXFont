@@ -118,6 +118,41 @@ namespace ConvertFontToGFXFont {
 						match = match.NextMatch();
 					}
 				}
+
+				if (options.Chars != null) {
+					foreach (char ch in options.Chars) {
+						int c = ch;
+
+						if (c < firstPrintable.Value) {
+							int lp = firstPrintable.Value - 1;
+
+							while (lp > c) {
+								chars.Insert(0, (char)0);
+								--lp;
+							}
+
+							chars.Insert(0, ch);
+
+							firstPrintable = c;
+						}
+						else if (c > lastPrintable.Value) {
+							int lp = lastPrintable.Value + 1;
+
+							while (lp < c) {
+								chars.Add((char)0);
+								++lp;
+							}
+							chars.Add(ch);
+
+							lastPrintable = c;
+						}
+						else {
+							int lp = c - firstPrintable.Value;
+
+							chars[lp] = ch;
+						}
+					}
+				}
 			}
 			else if (options.Chars != null) {
 				firstPrintable = options.FirstCharacter;
