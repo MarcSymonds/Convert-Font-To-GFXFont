@@ -58,8 +58,11 @@ namespace ConvertFontToGFXFont {
 						int t;
 
 						if (match.Groups["firstAscii"].Success) {
-							f = int.Parse(match.Groups["firstAscii"].Value);
-							t = int.Parse(match.Groups["lastAscii"].Value);
+							string m = match.Groups["firstAscii"].Value;
+							f = m.ToLower().StartsWith("0x") ? Convert.ToInt32(m.Substring(2), 16) : int.Parse(m);
+
+							m = match.Groups["lastAscii"].Value;
+							t = m.ToLower().StartsWith("0x") ? Convert.ToInt32(m.Substring(2), 16) : int.Parse(m);
 						}
 						else {
 							f = match.Groups["firstChar"].Value[0];
@@ -180,6 +183,10 @@ namespace ConvertFontToGFXFont {
 					});
 				}
 				else {
+					// Note that MeasureString, by default, adds 1/6 of an em of padding to the character to allow for certain characters to be drawn without clipping.
+					// This is not desired for our purposes, so we use the overload that allows us to specify a rectangle and a StringFormat that specifies
+					// GenericTypographic, which does not add this padding.
+					//
 					SizeF cSize = graphics.MeasureString(ch.ToString(), font, characterImage.Width, StringFormat.GenericTypographic);
 
 					graphics.FillRectangle(Brushes.White, 0, 0, characterImage.Width, characterImage.Height);

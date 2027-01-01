@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 
 namespace ConvertFontToGFXFont {
 	public class Options {
-		public static readonly Regex rangeParser = new Regex(@"((?<firstAscii>\d{1,3})\.\.(?<lastAscii>\d{1,3})|(?<firstChar>.)\.\.(?<lastChar>.))");
+		public static readonly Regex rangeParser = new Regex(@"((?<firstAscii>(0x[0-9a-f]{1,2}|\d{1,3}))\.\.(?<lastAscii>(0x[0-9a-f]{1,2}|\d{1,3}))|(?<firstChar>.)\.\.(?<lastChar>.))", RegexOptions.IgnoreCase);
 
 		public string? FontName { get; set; }
 		public float FontSize { get; set; }
@@ -108,8 +108,11 @@ namespace ConvertFontToGFXFont {
 							else {
 								while (match.Success && result.Errors.Count() == 0) {
 									if (match.Groups["firstAscii"].Success) {
-										int f = int.Parse(match.Groups["firstAscii"].Value);
-										int t = int.Parse(match.Groups["lastAscii"].Value);
+										string m = match.Groups["firstAscii"].Value;
+										int f = m.ToLower().StartsWith("0x") ? Convert.ToInt32(m.Substring(2), 16) : int.Parse(m);
+
+										m = match.Groups["lastAscii"].Value;
+										int t = m.ToLower().StartsWith("0x") ? Convert.ToInt32(m.Substring(2), 16) : int.Parse(m);
 
 										if (f < 1)
 											result.AddError($"First ASCII must be greater than zero: {range}");
